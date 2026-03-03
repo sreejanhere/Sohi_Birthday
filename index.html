@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>April 30 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Dancing Script', 'Pacifico', 'Brush Script MT', cursive;
+            font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+            padding: 1rem;
+        }
+
+        /* ---------- LAVENDER + PINK BLUR LAYERS ---------- */
+        .blush-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: #f8f0ff;
+            overflow: hidden;
+        }
+
+        .blush-bg .lavender-1,
+        .blush-bg .lavender-2,
+        .blush-bg .pink-1,
+        .blush-bg .pink-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            mix-blend-mode: multiply;
+            opacity: 0.8;
+            animation: slowFloat 25s infinite alternate ease-in-out;
+        }
+
+        .blush-bg .lavender-1 {
+            background: #c7a2ff;
+            width: 80vmax;
+            height: 80vmax;
+            top: -20vh;
+            left: -10vw;
+            filter: blur(120px);
+        }
+
+        .blush-bg .lavender-2 {
+            background: #b38cff;
+            width: 70vmax;
+            height: 70vmax;
+            bottom: -10vh;
+            right: -5vw;
+            filter: blur(140px);
+            animation-delay: -8s;
+            opacity: 0.7;
+        }
+
+        .blush-bg .pink-1 {
+            background: #ffb6d1;
+            width: 90vmax;
+            height: 90vmax;
+            top: 20vh;
+            right: 10vw;
+            filter: blur(160px);
+            animation-delay: -4s;
+            opacity: 0.6;
+        }
+
+        .blush-bg .pink-2 {
+            background: #ff9ec0;
+            width: 60vmax;
+            height: 60vmax;
+            bottom: 5vh;
+            left: 15vw;
+            filter: blur(130px);
+            animation-delay: -12s;
+            opacity: 0.7;
+        }
+
+        @keyframes slowFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.2); }
+        }
+
+        /* ---------- main container ---------- */
+        .birthday-stage {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1000px; 
+            aspect-ratio: 5 / 4;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ---------- GLASS CARD (extra transparent) ---------- */
+        .glass-card {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0);
+            backdrop-filter: blur(0px) saturate(100%);
+            -webkit-backdrop-filter: blur(0px) saturate(100%);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+        }
+
+        /* photo side */
+        .photo-side {
+            flex: 1;
+            position: relative;
+            background-color: #efe2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .birthday-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 2.5s ease 2s;
+        }
+
+        /* UNFURLING CURTAINS with WAVY AIR FLOW - 20 SECOND REVEAL */
+        .curtain-left, .curtain-right {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+            transition: transform 20s cubic-bezier(0.1, 0.7, 0.1, 1);
+        }
+
+        .curtain-left {
+            left: 0;
+            transform-origin: left center;
+            background: linear-gradient(90deg, 
+                rgba(230, 200, 250, 0.7) 0%, 
+                rgba(210, 170, 240, 0.8) 30%, 
+                rgba(240, 210, 250, 0.7) 70%, 
+                rgba(200, 160, 230, 0.8) 100%);
+            box-shadow: inset -5px 0 20px rgba(0,0,0,0.1), inset 5px 0 20px rgba(255,255,255,0.4);
+            border-right: 3px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .curtain-right {
+            right: 0;
+            transform-origin: right center;
+            background: linear-gradient(270deg, 
+                rgba(230, 200, 250, 0.7) 0%, 
+                rgba(210, 170, 240, 0.8) 30%, 
+                rgba(240, 210, 250, 0.7) 70%, 
+                rgba(200, 160, 230, 0.8) 100%);
+            box-shadow: inset 5px 0 20px rgba(0,0,0,0.1), inset -5px 0 20px rgba(255,255,255,0.4);
+            border-left: 3px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .curtain-left::after, .curtain-right::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(90deg, 
+                transparent 0px, 
+                transparent 20px, 
+                rgba(255, 255, 255, 0.2) 20px, 
+                rgba(230, 200, 250, 0.15) 40px);
+            pointer-events: none;
+        }
+
+        .curtain-left::before, .curtain-right::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+            opacity: 0;
+            animation: airFlow 10s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 15;
+            mix-blend-mode: overlay;
+        }
+
+        .curtain-right::before {
+            animation-delay: -5s;
+            background: radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+        }
+
+        @keyframes airFlow {
+            0% { opacity: 0; transform: scale(1) translateX(0) translateY(0); }
+            20% { opacity: 0.6; transform: scale(1.15) translateX(8%) translateY(-3%); }
+            40% { opacity: 0.4; transform: scale(1.25) translateX(-5%) translateY(4%); }
+            60% { opacity: 0.6; transform: scale(1.15) translateX(6%) translateY(-2%); }
+            80% { opacity: 0.3; transform: scale(1.1) translateX(-3%) translateY(2%); }
+            100% { opacity: 0; transform: scale(1) translateX(0) translateY(0); }
+        }
+
+        .air-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, 
+                transparent 0px, 
+                transparent 20px, 
+                rgba(255, 255, 255, 0.15) 20px, 
+                transparent 40px);
+            animation: waveMove 12s linear infinite;
+            z-index: 14;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(-15%) translateY(-8%) rotate(0deg); }
+            50% { transform: translateX(15%) translateY(8%) rotate(8deg); }
+            100% { transform: translateX(-15%) translateY(-8%) rotate(0deg); }
+        }
+
+        .curtain-swag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 35px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 235, 255, 0.95) 0%, rgba(210, 170, 240, 0.6) 100%);
+            border-radius: 50% 50% 0 0;
+            z-index: 12;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .curtain-trim {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            background: linear-gradient(45deg, 
+                #e6c8ff 25%, 
+                #fad6f0 25%, 
+                #fad6f0 50%, 
+                #e6c8ff 50%);
+            background-size: 30px 30px;
+            z-index: 12;
+            border-top: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .photo-side.revealed .curtain-left {
+            transform: translateX(-100%) scaleX(0.4) rotateY(30deg);
+        }
+
+        .photo-side.revealed .curtain-right {
+            transform: translateX(100%) scaleX(0.4) rotateY(-30deg);
+        }
+
+        .photo-side.revealed .birthday-photo {
+            opacity: 1;
+        }
+
+        /* message side - IMPROVED TEXT VISIBILITY */
+        .message-side {
+            flex: 1;
+            padding: 2rem 2.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            color: #1a0f24;
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: rgba(255, 255, 255, 0.505);
+            backdrop-filter: blur(40px);
+            scroll-behavior: smooth;
+            line-height: 1.7;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.975);
+        }
+
+        .message-side::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* CLEAR TEXT with HEADER STYLES */
+        .birthday-message {
+            font-size: clamp(1.215rem, 2.8vw, 1.15rem);
+            font-weight: 450;
+            letter-spacing: 0.02em;
+            color: #190e22;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* Header styles */
+        .message-h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #f10606;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            
+        }
+
+        .message-h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #580a6b;
+            margin-bottom: 1rem;
+            letter-spacing: 0.03em;
+            
+        }
+
+        .closing-h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #f10606;
+            margin-top: 1rem;
+            letter-spacing: 0.03em;
+            
+        }
+
+        .fade-word {
+            display: inline-block;
+            opacity: 0;
+            animation: simpleFade 0.6s forwards;
+            margin-right: 0.3em;
+            color: #1a0f24;
+            font-weight: 450;
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+        }
+
+        .fade-line {
+            display: block;
+            margin-bottom: 0.3em;
+            min-height: 1.7em;
+        }
+
+        .paragraph-spacer {
+            display: block;
+            height: 0.8rem;
+        }
+
+        @keyframes simpleFade {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* passcode overlay */
+        .passcode-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(240, 230, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .passcode-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .passcode-panel {
+            background: rgba(255, 245, 255, 0.6);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 3rem;
+            padding: 2.5rem 2rem;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 30px 50px rgba(150, 100, 200, 0.2);
+            text-align: center;
+        }
+
+        .passcode-panel h2 {
+            font-size: 2.5rem;
+            font-weight: 350;
+            letter-spacing: 0.3rem;
+            color: #5a3a7a;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px #e9c9ff;
+        }
+
+        #passcodeInput {
+            background: rgba(255, 240, 255, 0.8);
+            border: 2px solid #c9a9e6;
+            border-radius: 3rem;
+            padding: 1.2rem 1.8rem;
+            width: 100%;
+            font-size: 2rem;
+            text-align: center;
+            letter-spacing: 0.5rem;
+            color: #3a2352;
+            text-transform: uppercase;
+            caret-color: #b380d0;
+            outline: none;
+        }
+
+        .enter-btn {
+            margin-top: 2rem;
+            background: rgba(220, 200, 250, 0.7);
+            border: 1px solid #d4b5f0;
+            padding: 1rem 2.5rem;
+            border-radius: 4rem;
+            font-size: 1.4rem;
+            color: #3a2352;
+            cursor: pointer;
+            transition: 0.2s;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .enter-btn:hover {
+            background: rgba(235, 215, 255, 0.9);
+            border-color: #cc99ee;
+            box-shadow: 0 0 25px #e7c4ff;
+        }
+
+        /* Hide both audio players */
+        #birthdayMelody1, #birthdayMelody2 {
+            display: none;
+        }
+
+        /* Confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @media (max-width: 600px) {
+            .glass-card {
+                flex-direction: column;
+                border-radius: 2rem;
+            }
+            .photo-side, .message-side {
+                flex: none;
+                width: 100%;
+                height: 50%;
+            }
+            .birthday-stage {
+                aspect-ratio: auto;
+                max-height: 90vh;
+            }
+            .message-side {
+                padding: 1.2rem;
+            }
+            .message-h1 {
+                font-size: 2rem;
+            }
+            .message-h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LAVENDER + PINK BLUR LAYERS -->
+    <div class="blush-bg">
+        <div class="lavender-1"></div>
+        <div class="lavender-2"></div>
+        <div class="pink-1"></div>
+        <div class="pink-2"></div>
+    </div>
+
+    <!-- TWO AUDIO FILES - second will play after first finishes -->
+    <audio id="birthdayMelody1" loop preload="auto">
+        <source src="happy_birthday_instr.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="birthdayMelody2" loop preload="auto">
+        <source src="happy_birthday_instr.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- passcode overlay -->
+    <div class="passcode-overlay" id="passcodeOverlay">
+        <div class="passcode-panel">
+            <h2>🔐 Hii There!</h2>
+            <input type="text" id="passcodeInput" placeholder="CODE" maxlength="10" autofocus>
+            <div class="enter-btn" id="unlockBtn">ENTER</div>
+        </div>
+    </div>
+
+    <!-- main card -->
+    <div class="birthday-stage">
+        <div class="glass-card">
+            <!-- LEFT: PHOTO with WAVY AIR CURTAINS - 20 SECOND REVEAL -->
+            <div class="photo-side" id="photoSide">
+                <img class="birthday-photo" src="sohi 3.jpg"
+                     alt="Birthday illustration">
+                
+                <!-- curtains with air flow animation -->
+                <div class="curtain-left">
+                    <div class="air-wave"></div>
+                    <div class="curtain-swag"></div>
+                    <div class="curtain-trim"></div>
+                </div>
+                <div class="curtain-right">
+                    <div class="air-wave"></div>
+                    <div class="curtain-swag"></div>
+                    <div class="curtain-trim"></div>
+                </div>
+            </div>
+            
+            <!-- RIGHT: MESSAGE - SEQUENTIAL ANIMATION -->
+            <div class="message-side" id="messageSide">
+                <div class="birthday-message" id="birthdayMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script>
+        (function() {
+            const CORRECT_CODE = "MALKIN";
+            const overlay = document.getElementById('passcodeOverlay');
+            const passInput = document.getElementById('passcodeInput');
+            const unlockBtn = document.getElementById('unlockBtn');
+            const photoSide = document.getElementById('photoSide');
+            const audio1 = document.getElementById('birthdayMelody1');
+            const audio2 = document.getElementById('birthdayMelody2');
+            const messageContainer = document.getElementById('birthdayMessage');
+            const messageSide = document.getElementById('messageSide');
+
+            // STRUCTURED MESSAGE WITH HEADERS AND PARAGRAPHS
+            const messageStructure = [
+                { type: 'h1', text: 'HAPPY BIRTHDAY' },
+                { type: 'h2', text: 'My MALKIN,' },
+                { type: 'paragraph', text: 'Today is a celebration of someone truly rare and special - you. You are precious not only because of your beauty, but because of the light you carry within. The way you smile so effortlessly, the way you care so deeply, and the quiet strength you show every day makes you shine in a way no one else can. Your presence brings comfort, your laughter brings joy, and your heart makes everything around you feel warmer and more meaningful. Being close to you feels like a blessing I always wanted.' },
+                { type: 'paragraph', text: 'On your special day, I wish you endless happiness, peaceful moments, good health, and dreams that slowly unfold into reality. May this year bring you confidence, success, and memories that make your heart full. Keep shining in your own beautiful way and never forget how valued and deeply cherished you are.' },
+                { type: 'closing', text: 'Happy Birthday Love❤️.' }
+            ];
+
+            // Build message with sequential paragraph delays
+            function buildStructuredMessage(struct) {
+                const fragment = document.createDocumentFragment();
+                let globalWordIndex = 0;
+                
+                struct.forEach((item, itemIndex) => {
+                    if (item.type === 'h1') {
+                        const h1 = document.createElement('div');
+                        h1.className = 'message-h1 fade-line';
+                        h1.style.opacity = '0';
+                        h1.style.animation = `simpleFade 1s forwards ${itemIndex * 0.5}s`;
+                        h1.textContent = item.text;
+                        fragment.appendChild(h1);
+                    } 
+                    else if (item.type === 'h2') {
+                        const h2 = document.createElement('div');
+                        h2.className = 'message-h2 fade-line';
+                        h2.style.opacity = '0';
+                        h2.style.animation = `simpleFade 1s forwards ${itemIndex * 0.5}s`;
+                        h2.textContent = item.text;
+                        fragment.appendChild(h2);
+                    }
+                    else if (item.type === 'closing') {
+                        const closing = document.createElement('div');
+                        closing.className = 'closing-h2 fade-line';
+                        closing.style.opacity = '0';
+                        closing.style.animation = `simpleFade 1s forwards ${itemIndex * 0.5}s`;
+                        closing.textContent = item.text;
+                        fragment.appendChild(closing);
+                    }
+                    else if (item.type === 'paragraph') {
+                        // Add a small spacer before paragraph (except first paragraph)
+                        if (itemIndex > 1) {
+                            const spacer = document.createElement('div');
+                            spacer.className = 'paragraph-spacer';
+                            fragment.appendChild(spacer);
+                        }
+                        
+                        const lineDiv = document.createElement('div');
+                        lineDiv.className = 'fade-line';
+                        
+                        const words = item.text.split(' ');
+                        words.forEach((word, wordIdx) => {
+                            const wordSpan = document.createElement('span');
+                            wordSpan.className = 'fade-word';
+                            // Base delay: header animations + paragraph start delay + word offset
+                            const baseDelay = 1.0 + (itemIndex - 2) * 6.9; // Each paragraph starts 6.8s after previous
+                            wordSpan.style.animationDelay = `${baseDelay + (wordIdx * 0.08)}s`;
+                            wordSpan.textContent = word;
+                            lineDiv.appendChild(wordSpan);
+                            if (wordIdx < words.length - 1) {
+                                lineDiv.appendChild(document.createTextNode(' '));
+                            }
+                        });
+                        fragment.appendChild(lineDiv);
+                    }
+                });
+                
+                return fragment;
+            }
+
+            function startAutoScroll() {
+                const totalHeight = messageSide.scrollHeight;
+                const duration = 12000;
+                const startTime = performance.now();
+
+                function scrollStep(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const scrollTarget = progress * (totalHeight - messageSide.clientHeight);
+                    messageSide.scrollTop = scrollTarget;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(scrollStep);
+                    }
+                }
+                requestAnimationFrame(scrollStep);
+            }
+
+            // Function to play songs sequentially
+            function playSongsSequentially() {
+                // First, set up the event listener for when audio1 ends
+                audio1.addEventListener('ended', function() {
+                    console.log('First song ended, starting second song');
+                    audio2.play().catch(e => console.log('Could not play second song:', e));
+                });
+                
+                // Also handle the case where audio1 might error out
+                audio1.addEventListener('error', function() {
+                    console.log('First song error, trying second song');
+                    audio2.play().catch(e => console.log('Could not play second song:', e));
+                });
+                
+                // Start playing the first song
+                audio1.play().catch(e => {
+                    console.log('Could not play first song, trying second:', e);
+                    // If first song fails, try second immediately
+                    audio2.play().catch(e2 => console.log('Could not play any song:', e2));
+                });
+                
+                // Optional: Add a fallback for when audio1 is very short
+                // Check every 5 seconds if audio1 is still playing, if not, start audio2
+                const checkInterval = setInterval(() => {
+                    if (audio1.ended || audio1.paused) {
+                        clearInterval(checkInterval);
+                        if (!audio2.ended && audio2.paused) {
+                            console.log('First song not playing, starting second');
+                            audio2.play().catch(() => {});
+                        }
+                    }
+                }, 5000);
+            }
+
+            // ---------- CONFETTI BLAST ----------
+            function startConfetti() {
+                const canvas = document.getElementById('confetti-canvas');
+                const ctx = canvas.getContext('2d');
+                let width = window.innerWidth;
+                let height = window.innerHeight;
+                let particles = [];
+                let animationId = null;
+
+                // Set canvas size
+                function resizeCanvas() {
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas.width = width;
+                    canvas.height = height;
+                }
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+
+                // Confetti colors - birthday theme (matching your new header colors)
+                const colors = [
+                    '#f10606', // red from HAPPY BIRTHDAY
+                    '#dfef08', // yellow from My MALKIN
+                    '#c7a2ff', // lavender
+                    '#ffb6d1', // pink
+                    '#b38cff', // purple
+                    '#ff9ec0', // light pink
+                    '#e6c8ff', // light lavender
+                    '#fad6f0'  // blush
+                ];
+
+                // Create confetti particle
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * width;
+                        this.y = Math.random() * height - height;
+                        this.size = Math.random() * 10 + 5;
+                        this.color = colors[Math.floor(Math.random() * colors.length)];
+                        this.speedY = Math.random() * 8 + 5;
+                        this.speedX = Math.random() * 4 - 2;
+                        this.rotation = Math.random() * 360;
+                        this.rotationSpeed = Math.random() * 5 - 2.5;
+                    }
+
+                    update() {
+                        this.y += this.speedY;
+                        this.x += this.speedX;
+                        this.rotation += this.rotationSpeed;
+                        
+                        // Reset if off screen
+                        if (this.y > height + this.size) {
+                            this.y = -this.size;
+                            this.x = Math.random() * width;
+                        }
+                    }
+
+                    draw() {
+                        ctx.save();
+                        ctx.translate(this.x, this.y);
+                        ctx.rotate(this.rotation * Math.PI / 180);
+                        ctx.fillStyle = this.color;
+                        ctx.fillRect(-this.size/2, -this.size/4, this.size, this.size/2);
+                        ctx.restore();
+                    }
+                }
+
+                // Create initial burst of confetti
+                function createInitialBurst() {
+                    for (let i = 0; i < 500; i++) {
+                        particles.push(new Particle());
+                    }
+                }
+
+                // Animation loop
+                function animate() {
+                    ctx.clearRect(0, 0, width, height);
+                    
+                    for (let i = 0; i < particles.length; i++) {
+                        particles[i].update();
+                        particles[i].draw();
+                    }
+                    
+                    animationId = requestAnimationFrame(animate);
+                }
+
+                // Start the confetti
+                createInitialBurst();
+                animate();
+
+                // Stop confetti after 8 seconds
+                setTimeout(() => {
+                    if (animationId) {
+                        cancelAnimationFrame(animationId);
+                        ctx.clearRect(0, 0, width, height);
+                        particles = [];
+                    }
+                }, 8000);
+            }
+
+            function unlockBirthday() {
+                overlay.classList.add('hidden');
+                photoSide.classList.add('revealed');
+
+                // BLAST CONFETTI! 🎉
+                startConfetti();
+
+                if (!messageContainer.hasChildNodes()) {
+                    const structuredContent = buildStructuredMessage(messageStructure);
+                    messageContainer.appendChild(structuredContent);
+                }
+
+                setTimeout(() => {
+                    startAutoScroll();
+                }, 500);
+
+                // Start playing songs sequentially
+                playSongsSequentially();
+            }
+
+            function validateAndUnlock() {
+                const entered = passInput.value.trim().toUpperCase();
+                if (entered === CORRECT_CODE) {
+                    unlockBirthday();
+                } else {
+                    alert('incorrect · try MALKIN');
+                    passInput.value = '';
+                    passInput.focus();
+                }
+            }
+
+            unlockBtn.addEventListener('click', validateAndUnlock);
+            passInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    validateAndUnlock();
+                }
+            });
+            passInput.addEventListener('input', function() {
+                this.value = this.value.toUpperCase();
+            });
+
+            // Preload both audio files
+            audio1.load();
+            audio2.load();
+        })();
+    </script>
+</body>
+</html>
